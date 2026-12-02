@@ -705,7 +705,7 @@ body.capture .ui, body.capture .hint, body.capture .progress { display: none !im
   const hint = document.getElementById('hint');
   function fit() {
     const touch = matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints > 0 || /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-    const mob = touch && innerHeight > innerWidth;
+    const mob = innerWidth <= 900 || (touch && innerHeight > innerWidth);
     document.body.classList.toggle('mob', mob);
     if (mob) {
       const W = Math.max(1080, Math.round(innerWidth * 1.75)), H = Math.round(W * innerHeight / innerWidth);
@@ -719,7 +719,7 @@ body.capture .ui, body.capture .hint, body.capture .progress { display: none !im
       hint.textContent = 'Use as setas ← → ou clique na tela para avançar · F para tela cheia';
     }
   }
-  addEventListener('resize', fit); addEventListener('orientationchange', () => setTimeout(fit, 250)); fit();
+  addEventListener('resize', fit); addEventListener('orientationchange', () => setTimeout(fit, 250)); if (window.visualViewport) visualViewport.addEventListener('resize', fit); addEventListener('load', fit); setTimeout(fit, 300); setTimeout(fit, 1200); fit();
 
   document.querySelectorAll('.split').forEach(el => {
     let d = parseFloat(el.dataset.start || 0);
